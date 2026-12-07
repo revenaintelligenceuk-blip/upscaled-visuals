@@ -127,7 +127,7 @@ export default function Navbar() {
             ref={toggleRef}
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 lg:hidden"
+            className="flex h-11 w-11 flex-col items-center justify-center gap-1.5"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -145,8 +145,9 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div ref={menuRef} id="mobile-menu" className="max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-line bg-ink px-4 pb-10 pt-2 lg:hidden">
-          <nav aria-label="Mobile" className="flex flex-col">
+        <div ref={menuRef} id="mobile-menu" className="max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-line bg-ink px-4 pb-10 pt-2">
+          <div className="mx-auto grid max-w-[1400px] gap-x-12 lg:grid-cols-3 lg:px-4 lg:pt-6">
+          <nav aria-label="Menu" className="flex flex-col">
             {navigation.map((item) => (
               <a
                 key={item.href}
@@ -160,7 +161,7 @@ export default function Navbar() {
             ))}
           </nav>
           {(["service", "industry"] as const).map((group) => (
-            <nav key={group} aria-label={group === "service" ? "Services" : "Industries"} className="mt-6">
+            <nav key={group} aria-label={group === "service" ? "Services" : "Industries"} className="mt-6 lg:mt-0">
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-brass">{group === "service" ? "Services" : "Industries"}</p>
               <ul>
                 {contentPages
@@ -175,6 +176,7 @@ export default function Navbar() {
               </ul>
             </nav>
           ))}
+          </div>
         </div>
       )}
     </header>
