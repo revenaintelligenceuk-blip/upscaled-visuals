@@ -35,7 +35,7 @@ body{width:1200px;height:630px;overflow:hidden;background:#0e0e0c;color:#f2eee6;
 .grid{position:absolute;inset:0;background-image:linear-gradient(to right,rgb(242 238 230/.07) 1px,transparent 1px),linear-gradient(to bottom,rgb(242 238 230/.07) 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(ellipse 90% 85% at 70% 35%,#000 40%,transparent 85%)}
 .brand{position:absolute;left:80px;top:72px;font-size:40px;font-weight:600;letter-spacing:-.04em}
 h1{position:absolute;left:80px;bottom:78px;font-size:82px;line-height:1.02;font-weight:500;letter-spacing:-.04em}
-em{font-family:S;font-weight:400;letter-spacing:0;color:#c9b48a}
+em{font-family:S;font-weight:400;letter-spacing:0;color:#b9ce5c}
 </style><div class="grid"></div><div class="brand">Upscaled</div><h1>Web design for<br>businesses in <em>London</em></h1>`;
 
 const iconPage = (svg, size) =>

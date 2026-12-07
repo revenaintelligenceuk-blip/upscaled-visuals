@@ -4,6 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig, type Plugin} from 'vite';
 import {siteConfig} from './src/siteConfig.ts';
+import {contentPages} from './src/content/pages.ts';
 
 // Makes `npm run preview` behave like the host: a missing address gets 404.html
 // with a 404 status.
@@ -69,6 +70,8 @@ export default defineConfig(() => {
           privacy: path.resolve(import.meta.dirname, 'privacy/index.html'),
           cookies: path.resolve(import.meta.dirname, 'cookies/index.html'),
           terms: path.resolve(import.meta.dirname, 'terms/index.html'),
+          // Service and industry pages, from src/content/pages.ts
+          ...Object.fromEntries(contentPages.map((c) => [c.key, path.resolve(import.meta.dirname, `${c.dir}/index.html`)])),
         },
       },
     },

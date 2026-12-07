@@ -3,6 +3,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import SkipLink from "./components/SkipLink";
 import DotSection from "./components/DotSection";
+import Backdrop from "./components/Backdrop";
 
 /** Shown by the host for any address that doesn't exist (404.html). */
 export default function NotFoundPage() {
@@ -12,6 +13,7 @@ export default function NotFoundPage() {
       <Navbar />
       <main id="main">
         <DotSection className="pb-24 pt-32 sm:pb-32 sm:pt-44">
+          <Backdrop strong />
           <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
             <h1 className="max-w-3xl text-5xl font-medium leading-[1.02] tracking-[-0.04em] sm:text-7xl">
               We can't find that page.

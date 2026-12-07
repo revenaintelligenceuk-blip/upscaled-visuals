@@ -2,6 +2,8 @@ import React from "react";
 import { ArrowLeft } from "lucide-react";
 import { siteConfig } from "../siteConfig";
 import DotField from "../components/DotField";
+import Backdrop from "../components/Backdrop";
+import Breadcrumbs from "../components/Breadcrumbs";
 import { BusinessDetails, businessIdentity } from "./business";
 
 /*
@@ -26,35 +28,46 @@ export default function LegalPage({ page }: { page: LegalPageKey }) {
   }, [page]);
 
   return (
-    <div className="on-light relative isolate min-h-screen overflow-hidden bg-paper text-ink">
-      {/* Fixed to the screen, so long pages cost no more than short ones */}
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 isolate -z-10">
-        <DotField tone="light" />
-        <div className="square-grid square-grid-light" />
-      </div>
-      <header className="border-b border-paper-line">
-        <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-4 sm:px-8">
-          <a href="/" className="flex min-h-11 items-center text-xl font-semibold tracking-[-0.04em]">
-            {siteConfig.brand.name}
-          </a>
-          <a href="/" className="flex min-h-11 items-center gap-1.5 text-sm text-stone hover:text-ink">
-            <ArrowLeft size={14} aria-hidden="true" /> Back to site
-          </a>
+    <div className="min-h-screen bg-paper text-ink">
+      {/* Dark, coloured header, the same treatment as the other pages' first screen */}
+      <div className="relative isolate overflow-hidden bg-ink text-ivory">
+        <Backdrop strong />
+        <div aria-hidden="true" className="square-grid square-grid-dark" />
+        <header>
+          <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-4 sm:px-8">
+            <a href="/" className="flex min-h-11 items-center text-xl font-semibold tracking-[-0.04em]">
+              {siteConfig.brand.name}
+            </a>
+            <a href="/" className="flex min-h-11 items-center gap-1.5 text-sm text-ivory/80 hover:text-brass">
+              <ArrowLeft size={14} aria-hidden="true" /> Back to site
+            </a>
+          </div>
+        </header>
+        <div className="mx-auto max-w-3xl px-4 pb-14 pt-12 sm:px-8 sm:pb-20 sm:pt-20">
+          <Breadcrumbs page={page} className="mb-3 text-ivory/75" />
+          <p className="text-sm text-ivory/75">Last updated {siteConfig.legal.lastUpdated}</p>
+          <h1 className="mt-4 font-display text-6xl uppercase leading-[0.95] tracking-[0.005em] text-brass sm:text-8xl">{titles[page]}</h1>
         </div>
-      </header>
+      </div>
 
-      <main id="main" className="legal mx-auto max-w-3xl px-4 py-16 sm:px-8 sm:py-24">
-        <p className="text-sm text-stone">Last updated {siteConfig.legal.lastUpdated}</p>
-        <h1 className="mt-4 text-4xl font-medium tracking-[-0.04em] sm:text-6xl">{titles[page]}</h1>
-        {page === "privacy" && <Privacy />}
-        {page === "cookies" && <Cookies />}
-        {page === "terms" && <Terms />}
-      </main>
+      <div className="on-light relative isolate overflow-hidden [clip-path:inset(0)]">
+        <Backdrop tone="light" />
+        {/* Fixed to the screen, so long pages cost no more than short ones */}
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0 isolate -z-10">
+          <DotField tone="light" />
+          <div className="square-grid square-grid-light" />
+        </div>
+        <main id="main" className="legal mx-auto max-w-3xl px-4 py-14 sm:px-8 sm:py-20">
+          {page === "privacy" && <Privacy />}
+          {page === "cookies" && <Cookies />}
+          {page === "terms" && <Terms />}
+        </main>
 
-      <footer className="border-t border-paper-line">
-        {/* The terms and privacy pages already name the business in their text. */}
-        <BusinessDetails identity={page === "cookies"} className="mx-auto max-w-3xl px-4 py-8 text-sm leading-relaxed text-stone sm:px-8" />
-      </footer>
+        <footer className="border-t border-paper-line">
+          {/* The terms and privacy pages already name the business in their text. */}
+          <BusinessDetails identity={page === "cookies"} className="mx-auto max-w-3xl px-4 py-8 text-sm leading-relaxed text-stone sm:px-8" />
+        </footer>
+      </div>
     </div>
   );
 }

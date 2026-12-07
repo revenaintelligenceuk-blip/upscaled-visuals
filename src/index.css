@@ -4,8 +4,9 @@
   --font-sans: "Geist Variable", "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, Menlo, monospace;
   --font-serif: "Instrument Serif", Georgia, serif;
+  --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
 
-  /* Upscaled palette: charcoal / ivory / brass */
+  /* Upscaled palette: charcoal / ivory / soft chartreuse, with pink glow (tokens still named brass) */
   --color-ink: #0e0e0c;
   --color-card: #151513;
   --color-card-2: #1b1b18;
@@ -15,9 +16,9 @@
   --color-paper-line: #ddd7c9;
   --color-muted: #a8a398;
   --color-stone: #55514a;
-  --color-brass: #c9b48a;
-  --color-brass-light: #ddcba5;
-  --color-brass-deep: #6f5b30; /* AA contrast on paper */
+  --color-brass: #b9ce5c; /* softened chartreuse */
+  --color-brass-light: #d3e08f;
+  --color-brass-deep: #56650f; /* AA contrast on paper */
 
   /* Theme tokens read by components/ui/dotted-trail-cursor */
   --color-background: #0e0e0c;
@@ -38,8 +39,15 @@ body {
 }
 
 ::selection {
-  background: rgb(201 180 138 / 0.35);
+  background: rgb(214 80 140 / 0.4);
   color: var(--color-ivory);
+}
+
+/* Hollow display letters, used for the second giant hero word */
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: clamp(2px, 0.28vw, 4px) var(--color-brass);
+  paint-order: stroke fill;
 }
 
 /* ---------- Motion system ---------- */
@@ -142,8 +150,60 @@ body {
   z-index: -10;
   pointer-events: none;
 }
-.backdrop-dark { background: radial-gradient(60rem 40rem at 12% 0%, rgb(212 150 90 / 0.14), transparent 70%); }
-.backdrop-light { background: radial-gradient(60rem 40rem at 88% 0%, rgb(201 180 138 / 0.24), transparent 70%); }
+.backdrop-dark::before {
+  background:
+    radial-gradient(52rem 36rem at 92% 0%, rgb(222 70 142 / 0.46), transparent 70%),
+    radial-gradient(46rem 34rem at 6% 6%, rgb(110 60 210 / 0.44), transparent 70%),
+    radial-gradient(50rem 36rem at 98% 100%, rgb(40 90 225 / 0.42), transparent 70%),
+    radial-gradient(40rem 34rem at 0% 52%, rgb(110 60 210 / 0.3), transparent 70%),
+    radial-gradient(40rem 34rem at 100% 48%, rgb(222 70 142 / 0.24), transparent 70%),
+    radial-gradient(44rem 30rem at 0% 100%, rgb(185 206 92 / 0.14), transparent 70%);
+}
+/* The footer: colour rising from the bottom, behind the big wordmark */
+.backdrop-footer::before {
+  background:
+    radial-gradient(70rem 44rem at 50% 100%, rgb(222 70 142 / 0.62), transparent 70%),
+    radial-gradient(52rem 42rem at 2% 96%, rgb(110 60 210 / 0.6), transparent 70%),
+    radial-gradient(52rem 42rem at 100% 92%, rgb(40 90 225 / 0.55), transparent 70%),
+    radial-gradient(44rem 30rem at 30% 6%, rgb(110 60 210 / 0.26), transparent 70%);
+}
+/* The first screen: bigger and brighter, so it reads as lit before anyone moves the mouse */
+.backdrop-strong::before {
+  background:
+    radial-gradient(22rem 18rem at 86% 22%, rgb(240 120 175 / 0.5), transparent 70%),
+    radial-gradient(56rem 42rem at 88% 18%, rgb(222 70 142 / 0.55), transparent 68%),
+    radial-gradient(50rem 38rem at 56% 6%, rgb(110 60 210 / 0.42), transparent 70%),
+    radial-gradient(52rem 40rem at 100% 78%, rgb(40 90 225 / 0.4), transparent 70%),
+    radial-gradient(44rem 34rem at 62% 100%, rgb(60 50 190 / 0.3), transparent 70%),
+    radial-gradient(40rem 34rem at 0% 22%, rgb(110 60 210 / 0.55), transparent 70%),
+    radial-gradient(38rem 30rem at 4% 70%, rgb(40 90 225 / 0.42), transparent 70%),
+    radial-gradient(30rem 22rem at 18% 4%, rgb(222 70 142 / 0.24), transparent 70%),
+    radial-gradient(40rem 28rem at 0% 104%, rgb(185 206 92 / 0.2), transparent 70%);
+}
+.backdrop-light::before {
+  background:
+    radial-gradient(54rem 38rem at 92% 0%, rgb(229 141 184 / 0.4), transparent 70%),
+    radial-gradient(46rem 32rem at 4% 2%, rgb(185 166 240 / 0.36), transparent 70%),
+    radial-gradient(44rem 30rem at 0% 100%, rgb(185 206 92 / 0.26), transparent 70%),
+    radial-gradient(40rem 28rem at 100% 100%, rgb(185 166 240 / 0.24), transparent 70%);
+}
+
+/* The glows drift slowly. Moved with transform, so it costs the page almost nothing. */
+.backdrop { overflow: hidden; }
+.backdrop::before {
+  content: "";
+  position: absolute;
+  inset: -14%;
+  animation: glow-drift 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes glow-drift {
+  from { transform: translate3d(-3%, 2%, 0) scale(1); }
+  to { transform: translate3d(4%, -3%, 0) scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .backdrop::before { animation: none; }
+}
 
 /* ---------- Interaction and movement ---------- */
 /* A soft brass glow that follows the pointer across a card */
@@ -156,17 +216,17 @@ body {
   border-radius: inherit;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 50%), rgb(201 180 138 / 0.18), transparent 65%);
+  background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 50%), rgb(214 80 140 / 0.2), transparent 65%);
   transition: opacity 0.4s var(--ease-out);
 }
-.spot-light::after { background: radial-gradient(18rem circle at var(--mx, 50%) var(--my, 50%), rgb(201 180 138 / 0.4), transparent 65%); }
+.spot-light::after { background: radial-gradient(18rem circle at var(--mx, 50%) var(--my, 50%), rgb(229 141 184 / 0.45), transparent 65%); }
 @media (hover: hover) and (pointer: fine) {
   .spot:hover::after { opacity: 1; }
 }
 
 /* The step being read */
 .step-card { transition: translate 0.5s var(--ease-out), border-color 0.5s, background-color 0.5s; }
-.step-card.is-current { border-color: var(--color-brass); background: rgb(201 180 138 / 0.12); }
+.step-card.is-current { border-color: var(--color-brass); background: rgb(185 206 92 / 0.12); }
 .step-number { transition: scale 0.5s var(--ease-out); transform-origin: left center; }
 .is-current .step-number { scale: 1.15; }
 @media (min-width: 1024px) {
@@ -218,7 +278,7 @@ body {
 .js .wordmark-rise.is-visible { transform: none; }
 
 /* ---------- Ticker ---------- */
-.ticker { background: linear-gradient(90deg, #ddcba5, #c9b48a 30%, #d9a56a 65%, #ddcba5); }
+.ticker { background: linear-gradient(90deg, #d3e08f, #b9ce5c 30%, #e58db8 65%, #d3e08f); }
 .ticker-track { animation: ticker 70s linear infinite; }
 .ticker-window:hover .ticker-track { animation-play-state: paused; }
 @keyframes ticker { to { transform: translateX(-50%); } }
@@ -260,7 +320,7 @@ button:active:not(:disabled), a[href].rounded-full:active { scale: 0.97; }
 }
 
 .wordmark-colour {
-  background: linear-gradient(90deg, #f2eee6, #ddcba5, #c9b48a);
+  background: linear-gradient(90deg, #f2eee6, #d3e08f, #b9ce5c);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -323,3 +383,46 @@ section[id] { scroll-margin-top: 3.5rem; }
 .legal table { margin-top: 1rem; width: 100%; border-collapse: collapse; font-size: 0.875rem; }
 .legal th, .legal td { border: 1px solid var(--color-paper-line); padding: 0.6rem 0.75rem; text-align: left; }
 .legal th { background: #ece7dc; font-weight: 500; }
+
+/* ---------- Colour-coded cards that flip to dark on hover (--c is the card's colour) ---------- */
+.swap-card {
+  border-radius: 1rem;
+  background: var(--c);
+  color: var(--color-ink);
+  transition: background-color 0.35s var(--ease-out), color 0.35s var(--ease-out), transform 0.5s var(--ease-out);
+}
+.swap-card p { color: rgb(14 14 12 / 0.74); transition: color 0.35s var(--ease-out); }
+.swap-card h3 { transition: color 0.35s var(--ease-out); }
+@media (hover: hover) {
+  .swap-card:hover, .swap-card:focus-within { background: var(--color-ink); color: var(--color-ivory); transform: translateY(-4px); }
+  .swap-card:hover p, .swap-card:focus-within p { color: var(--color-muted); }
+  .swap-card:hover h3, .swap-card:focus-within h3 { color: var(--c); }
+}
+
+/* Process steps turn lime on hover */
+@media (hover: hover) {
+  .step-card:hover { background: var(--color-brass); border-color: var(--color-brass); }
+  .step-card:hover h3, .step-card:hover .step-number { color: var(--color-ink); }
+  .step-card:hover p:not(.step-number) { color: rgb(14 14 12 / 0.75); }
+}
+
+/* ---------- Work: dark purple band, tilted cards, glow orb behind each ---------- */
+/* purple, into blue, into black */
+.work-band { background: linear-gradient(165deg, #3a1b82 0%, #25319f 36%, #0e1a55 66%, #050508 100%); }
+.work-orb {
+  position: absolute;
+  inset: -12% -8% 38% -8%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(214 80 140 / 0.55), rgb(122 60 200 / 0.25) 55%, transparent 75%);
+  filter: blur(14px);
+  pointer-events: none;
+}
+.tilt {
+  transform: rotate(var(--r, 0deg));
+  transition: transform 0.5s var(--ease-out);
+}
+.tilt img, .tilt > div { border: 4px solid #000; }
+@media (hover: hover) {
+  .tilt:hover { transform: rotate(0deg) scale(1.03); }
+}

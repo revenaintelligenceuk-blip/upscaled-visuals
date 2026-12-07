@@ -7,7 +7,7 @@ import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 
 const root = path.resolve(import.meta.dirname, "..");
-const { render, headTags, pages, siteUrl } = await import(
+const { render, headTags, pages, siteUrl, llmsTxt, llmsFullTxt } = await import(
   pathToFileURL(path.join(root, "dist-ssr/prerender.js"))
 );
 
@@ -22,9 +22,10 @@ const sources = {
   cookies: ["cookies/index.html", "src/legal", "src/legal-main.tsx"],
   terms: ["terms/index.html", "src/legal", "src/legal-main.tsx"],
 };
+const contentSources = (page) => [`${pages[page].path.slice(1)}index.html`, "src/content", "src/components/ContentPage.tsx", "src/content-main.tsx"];
 const lastmod = (page) => {
   try {
-    const out = execFileSync("git", ["log", "-1", "--format=%cs", "--", ...sources[page], ...shared], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+    const out = execFileSync("git", ["log", "-1", "--format=%cs", "--", ...(sources[page] ?? contentSources(page)), ...shared], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
     return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : "";
   } catch {
     return "";
@@ -34,9 +35,10 @@ const lastmod = (page) => {
 const slot = '<div id="root"></div>';
 const urls = [];
 
-// Preload the two fonts used by the main headline, so it paints sooner.
+// Preload the fonts used by the main headline, so it paints sooner. The first two (Anton and Geist)
+// are the display and body faces, so every page preloads them; the home page also gets the serif.
 const assets = fs.readdirSync(path.join(root, "dist/assets"));
-const fontPreloads = [/^geist-latin-wght-normal-.*\.woff2$/, /^instrument-serif-latin-400-italic-.*\.woff2$/].map((pattern) => {
+const fontPreloads = [/^anton-latin-400-normal-.*\.woff2$/, /^geist-latin-wght-normal-.*\.woff2$/, /^instrument-serif-latin-400-italic-.*\.woff2$/].map((pattern) => {
   const file = assets.find((name) => pattern.test(name));
   if (!file) throw new Error(`No font matching ${pattern} in dist/assets`);
   return `<link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin />`;
@@ -51,7 +53,7 @@ for (const [page, { path: route, index }] of Object.entries(pages)) {
   if (!html.includes(slot)) throw new Error(`No empty #root in ${file}`);
   // The source pages carry a plain <title> for the dev server. Replace it.
   html = html.replace(/[ \t]*<title>[\s\S]*?<\/title>\r?\n/, "");
-  const head = [headTags(page), ...(page === "home" ? fontPreloads : [])].join("\n    ");
+  const head = [headTags(page, lastmod(page)), ...(page === "home" ? fontPreloads : fontPreloads.slice(0, 2))].join("\n    ");
   // Function replacements, so "$" in the content is never treated as a pattern.
   html = html.replace(/<meta name="viewport"[^>]*>/, (viewport) => `${viewport}\n    ${head}`);
   html = html.replace(slot, () => `<div id="root">${render(page)}</div>`);
@@ -67,4 +69,9 @@ ${urls.map(({ loc, mod }) => `  <url><loc>${loc}</loc>${mod ? `<lastmod>${mod}</
 `;
 fs.writeFileSync(path.join(root, "dist", "sitemap.xml"), sitemap);
 console.log(`sitemap: ${urls.length} pages`);
+
+// Plain-text versions for AI assistants, written from the same content as the pages.
+fs.writeFileSync(path.join(root, "dist", "llms.txt"), llmsTxt());
+fs.writeFileSync(path.join(root, "dist", "llms-full.txt"), llmsFullTxt());
+console.log("llms.txt and llms-full.txt");
 fs.rmSync(path.join(root, "dist-ssr"), { recursive: true, force: true });

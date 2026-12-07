@@ -5,6 +5,7 @@ import DotSection from "./DotSection";
 import Backdrop from "./Backdrop";
 import { BusinessDetails } from "../legal/business";
 import { Reveal } from "./ui";
+import { contentPages, contentPath } from "../content/pages";
 
 const link = "flex min-h-11 min-w-11 items-center hover:text-brass";
 
@@ -13,15 +14,25 @@ export default function Footer() {
 
   return (
     <DotSection as="footer" tone="dark" className="pt-20 sm:pt-28">
-      <Backdrop />
+      <Backdrop tone="footer" />
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
-        <div className="grid gap-12 md:grid-cols-12">
-          <FooterCol title="Navigate" className="md:col-span-5">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
+          <FooterCol title="Navigate">
             {navigation.map((n) => (
               <li key={n.href}><a href={n.href} className={link}>{n.label}</a></li>
             ))}
           </FooterCol>
-          <FooterCol title="Contact" className="md:col-span-4">
+          <FooterCol title="Services">
+            {contentPages.filter((c) => c.group === "service").map((c) => (
+              <li key={c.key}><a href={contentPath(c)} className={link}>{c.name}</a></li>
+            ))}
+          </FooterCol>
+          <FooterCol title="Industries">
+            {contentPages.filter((c) => c.group === "industry").map((c) => (
+              <li key={c.key}><a href={contentPath(c)} className={link}>{c.name}</a></li>
+            ))}
+          </FooterCol>
+          <FooterCol title="Contact">
             {brand.phone && <li><a href={`tel:${brand.phone}`} className={link}>Call {brand.phone}</a></li>}
             <li><a href={`mailto:${brand.email}`} className={`${link} break-all`}>{brand.email}</a></li>
             <li><a href={brand.instagramUrl} target="_blank" rel="noreferrer" className={link}>Instagram<span className="sr-only"> (opens in a new tab)</span></a></li>

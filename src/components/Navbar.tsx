@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { siteConfig } from "../siteConfig";
 import ContactButton from "./ContactButton";
+import { contentPages, contentPath } from "../content/pages";
 
 export default function Navbar() {
   const { navigation, brand } = siteConfig;
@@ -158,6 +159,22 @@ export default function Navbar() {
               </a>
             ))}
           </nav>
+          {(["service", "industry"] as const).map((group) => (
+            <nav key={group} aria-label={group === "service" ? "Services" : "Industries"} className="mt-6">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-brass">{group === "service" ? "Services" : "Industries"}</p>
+              <ul>
+                {contentPages
+                  .filter((c) => c.group === group)
+                  .map((c) => (
+                    <li key={c.key}>
+                      <a href={contentPath(c)} onClick={close} className="flex min-h-11 items-center border-b border-line py-3 text-lg text-ivory">
+                        {c.name}
+                      </a>
+                    </li>
+                  ))}
+              </ul>
+            </nav>
+          ))}
         </div>
       )}
     </header>

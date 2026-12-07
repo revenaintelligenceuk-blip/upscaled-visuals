@@ -3,20 +3,20 @@ import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
 const DottedTrailCursor = lazy(() => import("./ui/dotted-trail-cursor"));
 
 /**
- * The cursor's colours on dark and on cream backgrounds, in the brand's brass and copper.
+ * The cursor's colours on dark and on cream backgrounds, in the site's chartreuse.
  */
 const dotThemes = {
   dark: {
     backgroundColor: "#0e0e0c",
-    colorA: "#5f4a26",
-    colorB: "#3d2112",
+    colorA: "#b9ce5c",
+    colorB: "#4d5a14",
     dotColor: "rgb(242 238 230 / 0.13)",
     activeDotColor: "#0e0e0c",
   },
   light: {
     backgroundColor: "#f6f3ec",
-    colorA: "#e3c990",
-    colorB: "#e2ab74",
+    colorA: "#d3e08f",
+    colorB: "#b9ce5c",
     dotColor: "rgb(14 14 12 / 0.14)",
     activeDotColor: "#f6f3ec",
   },

@@ -4,3 +4,4 @@ import "@fontsource-variable/geist";
 import "@fontsource/geist-mono/latin-400.css";
 import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
+import "@fontsource/anton/latin-400.css";

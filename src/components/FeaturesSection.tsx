@@ -5,6 +5,9 @@ import DotSection from "./DotSection";
 import Backdrop from "./Backdrop";
 import { Reveal } from "./ui";
 import { chooseNeed, trackPointer } from "../lib/motion";
+import { contentPages, contentPath } from "../content/pages";
+
+const colours = ["#e58db8", "#b9ce5c", "#f4e58c", "#b9a6f0"]; // one colour for each card
 
 /** What you get: one large card, smaller ones beside it, and the AI extra underneath. */
 export default function FeaturesSection() {
@@ -23,6 +26,14 @@ export default function FeaturesSection() {
           <p className="text-base leading-relaxed text-stone lg:col-span-4 lg:col-start-9">{intro}</p>
         </Reveal>
 
+        <nav aria-label="Our services" className="mb-8 flex flex-wrap gap-3">
+          {contentPages.filter((c) => c.group === "service").map((c) => (
+            <a key={c.key} href={contentPath(c)} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/25 px-5 text-sm hover:bg-ink hover:text-ivory">
+              {c.name} <ArrowRight size={14} aria-hidden="true" />
+            </a>
+          ))}
+        </nav>
+
         <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <Reveal as="li" className="md:col-span-2 lg:row-span-2">
             <div onPointerMove={trackPointer} className="spot group flex h-full min-h-[22rem] flex-col justify-between rounded-2xl bg-ink p-8 text-ivory sm:min-h-[26rem] sm:p-10">
@@ -38,9 +49,9 @@ export default function FeaturesSection() {
 
           {small.map((item, i) => (
             <Reveal as="li" key={item.title} delay={(i % 2) * 90 + 90}>
-              <div onPointerMove={trackPointer} className="spot spot-light lift card-light flex h-full min-h-[12rem] flex-col justify-end p-7">
+              <div style={{ "--c": colours[i % colours.length] } as React.CSSProperties} tabIndex={0} className="swap-card flex h-full min-h-[12rem] flex-col justify-end p-7">
                 <h3 className="text-2xl font-medium tracking-[-0.02em]">{item.title}</h3>
-                <p className="mt-3 text-base leading-relaxed text-stone">{item.body}</p>
+                <p className="mt-3 text-base leading-relaxed">{item.body}</p>
               </div>
             </Reveal>
           ))}
