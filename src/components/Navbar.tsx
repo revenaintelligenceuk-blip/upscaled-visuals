@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
-import { X } from "lucide-react";
 import { siteConfig } from "../siteConfig";
 import ContactButton from "./ContactButton";
 import { contentPages, contentPath } from "../content/pages";
+const loadMenu = () => import("@/components/ui/sterling-gate-kinetic-navigation");
+const KineticMenu = React.lazy(() => loadMenu().then((m) => ({ default: m.KineticMenu })));
 
 export default function Navbar() {
   const { navigation, brand } = siteConfig;
@@ -59,38 +60,20 @@ export default function Navbar() {
     };
   }, []);
 
-  // Mobile menu: move focus into it, keep Tab inside it, Escape closes and returns focus.
-  const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  // The menu code (GSAP) loads after the page is idle, so it never slows first paint.
+  const [menuReady, setMenuReady] = useState(false);
   useEffect(() => {
-    if (!open) return;
-    const links = () => Array.from(menuRef.current?.querySelectorAll<HTMLElement>("a") ?? []);
-    links()[0]?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setOpen(false);
-        toggleRef.current?.focus();
-        return;
-      }
-      if (e.key !== "Tab") return;
-      const items = [toggleRef.current, ...links()].filter(Boolean) as HTMLElement[];
-      const first = items[0];
-      const last = items[items.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+    const go = () => loadMenu().then(() => setMenuReady(true));
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+    const id = w.requestIdleCallback ? w.requestIdleCallback(go, { timeout: 3000 }) : window.setTimeout(go, 2000);
+    return () => (w.cancelIdleCallback ? w.cancelIdleCallback(id) : window.clearTimeout(id));
+  }, []);
 
-  const close = () => setOpen(false);
+  const close = React.useCallback(() => setOpen(false), []);
 
   return (
+    <>
     <header
       className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-500 ${
         open ? "border-line bg-ink" : scrolled ? "border-line bg-ink/92 backdrop-blur-xl" : "border-transparent"
@@ -127,58 +110,38 @@ export default function Navbar() {
             ref={toggleRef}
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="flex h-11 w-11 flex-col items-center justify-center gap-1.5"
+            className="menu-toggle"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            aria-controls="mobile-menu"
+            aria-controls="site-menu"
           >
-            {open ? (
-              <X size={22} aria-hidden="true" className="text-ivory" />
-            ) : (
-              <>
-                <span className="h-px w-7 bg-ivory" />
-                <span className="h-px w-7 bg-ivory" />
-              </>
-            )}
+            <span className="menu-toggle-text" aria-hidden="true">
+              <span>Menu</span>
+              <span>Close</span>
+            </span>
+            <span className={`menu-toggle-icon${open ? " is-open" : ""}`} aria-hidden="true">
+              <i />
+              <i />
+            </span>
           </button>
         </div>
       </div>
 
-      {open && (
-        <div ref={menuRef} id="mobile-menu" className="max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-line bg-ink px-4 pb-10 pt-2">
-          <div className="mx-auto grid max-w-[1400px] gap-x-12 lg:grid-cols-3 lg:px-4 lg:pt-6">
-          <nav aria-label="Menu" className="flex flex-col">
-            {navigation.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={close}
-                aria-current={item.href === current ? "location" : undefined}
-                className={`border-b border-line py-4 font-serif text-3xl ${item.href === current ? "italic text-brass" : "text-ivory"}`}
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-          {(["service", "industry"] as const).map((group) => (
-            <nav key={group} aria-label={group === "service" ? "Services" : "Industries"} className="mt-6 lg:mt-0">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-brass">{group === "service" ? "Services" : "Industries"}</p>
-              <ul>
-                {contentPages
-                  .filter((c) => c.group === group)
-                  .map((c) => (
-                    <li key={c.key}>
-                      <a href={contentPath(c)} onClick={close} className="flex min-h-11 items-center border-b border-line py-3 text-lg text-ivory">
-                        {c.name}
-                      </a>
-                    </li>
-                  ))}
-              </ul>
-            </nav>
-          ))}
-          </div>
-        </div>
-      )}
     </header>
+    {(menuReady || open) && (
+    <React.Suspense fallback={null}>
+    <KineticMenu
+      open={open}
+      onClose={close}
+      toggleRef={toggleRef}
+      primary={navigation}
+      groups={[
+        { title: "Services", links: contentPages.filter((c) => c.group === "service").map((c) => ({ label: c.name, href: contentPath(c) })) },
+        { title: "Industries", links: contentPages.filter((c) => c.group === "industry").map((c) => ({ label: c.name, href: contentPath(c) })) },
+      ]}
+    />
+    </React.Suspense>
+    )}
+    </>
   );
 }
