@@ -6,7 +6,7 @@ Marketing site for Upscaled, a web design studio. Vite, React, TypeScript and Ta
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
+npm run dev      # http://localhost:3000 (Vite picks the next free port if 3000 is taken)
 npm run lint     # type check
 npm run build    # production build in dist/, pages pre-rendered
 npm run preview  # serve the production build

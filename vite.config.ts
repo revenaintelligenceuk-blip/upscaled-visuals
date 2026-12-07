@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig, type Plugin} from 'vite';
-import {siteConfig} from './src/siteConfig';
+import {siteConfig} from './src/siteConfig.ts';
 
 // Makes `npm run preview` behave like the host: a missing address gets 404.html
 // with a 404 status.

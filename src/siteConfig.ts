@@ -10,7 +10,7 @@
 
 /* Set to true once your sample sites are in "portfolio" below. It adds the Work
    section on the homepage, the /work/ page, the menu link and the terms wording. */
-const showWork: boolean = false;
+const showWork: boolean = true;
 
 /* Set to true to bring back the "About Upscaled" section and its menu link. */
 const showAbout: boolean = false;
