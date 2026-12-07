@@ -70,7 +70,7 @@ export const contentPages: ContentPageData[] = [
       {
         heading: "Who it's for",
         paragraphs: [
-          "Businesses that want a website made for them, not a template with their name on it. Our concept designs for a café, a hair salon and an architecture practice show how we approach different kinds of business.",
+          "Businesses that want a website made for them, not a template with their name on it.",
         ],
       },
       {
@@ -94,7 +94,7 @@ export const contentPages: ContentPageData[] = [
       { q: "How does payment work?", a: payment },
       { q: "Who looks after my website once it's live?", a: "We do. We maintain your website after it launches, and we agree what that includes in writing." },
     ],
-    related: ["redesign", "maintenance", "audit", "cafes", "salons", "architects"],
+    related: ["redesign", "maintenance", "audit"],
   },
   {
     key: "redesign",
@@ -233,118 +233,6 @@ export const contentPages: ContentPageData[] = [
     related: ["webDesign", "maintenance"],
   },
 
-  /* ---------------- INDUSTRIES ---------------- */
-  {
-    key: "cafes",
-    dir: "web-design-for-cafes",
-    group: "industry",
-    name: "Web design for cafés",
-    concept: "ember",
-    title: "Web Design for Cafés & Bakeries | Upscaled",
-    description:
-      "Web design for cafés and bakeries. Your menu, opening hours and map up front, so hungry people can find you and phone an order through.",
-    h1: "Web design for cafés and bakeries",
-    lead:
-      "A café website has one job: get hungry people through the door or on the phone. We design sites that put your menu, opening hours and map first, so they can find what they need in seconds.",
-    sections: [
-      {
-        heading: "What a café website needs",
-        items: [
-          { title: "The menu, up front", body: "People check the menu before they decide. It should be one tap away, not a PDF they have to download." },
-          { title: "Opening hours and location", body: "Hours, address and a map on the first screen, so nobody turns up to a closed door." },
-          { title: "Click-to-call ordering", body: "A phone number that dials with one tap on a phone, for orders and bookings." },
-          { title: "Looks like you", body: "Your own photos and your own style, so the site feels like the place." },
-        ],
-      },
-      {
-        heading: "Our concept: Ember & Oak",
-        paragraphs: [
-          "To show how we'd approach a café, we made a concept design for Ember & Oak, a made-up café and bakery. It's a concept, not a client project. The problem it solves: hungry people can't quickly find the menu or opening hours. The design is a one-page site with the menu, hours, map and click-to-call ordering, built to make it quicker to visit or phone an order through.",
-        ],
-      },
-      { heading: "Quotes and payment", paragraphs: [payment] },
-    ],
-    faq: [
-      { q: "Will my café's website be original, or a template?", a: "It's original. We design the layout around your business and your customers. We don't start from a bought theme." },
-      { q: "Who looks after the site once it's live?", a: "We do. We maintain your website after it launches, and we agree what that includes in writing." },
-      { q: "How does payment work?", a: payment },
-    ],
-    related: ["salons", "architects", "webDesign"],
-  },
-  {
-    key: "salons",
-    dir: "web-design-for-salons",
-    group: "industry",
-    name: "Web design for salons",
-    concept: "maison",
-    title: "Web Design for Hair Salons | Upscaled",
-    description:
-      "Web design for hair salons. Online booking, a clear price list and your team's work on show, so clients can book a slot without sending a message.",
-    h1: "Web design for hair salons",
-    lead:
-      "Most salon bookings still arrive as messages someone has to answer by hand. We design salon websites with online booking, a clear price list and your stylists' work on show, so clients can book a slot without messaging first.",
-    sections: [
-      {
-        heading: "What a salon website needs",
-        items: [
-          { title: "Online booking", body: "Clients pick a slot themselves, instead of waiting for a reply to a message." },
-          { title: "A clear price list", body: "Prices up front save questions and put off no one who was always going to book." },
-          { title: "Your stylists", body: "Profiles that show who does what, so clients can choose who they want." },
-          { title: "Your work, on show", body: "A gallery that feels like your salon, with your own photos." },
-        ],
-      },
-      {
-        heading: "Our concept: Maison Hair Studio",
-        paragraphs: [
-          "To show how we'd approach a salon, we made a concept design for Maison Hair Studio, a made-up salon. It's a concept, not a client project. The problem it solves: bookings arrive as direct messages that someone has to answer by hand. The design has online booking, a price list, stylist profiles and an Instagram gallery, built to let clients book a slot without sending a message first.",
-        ],
-      },
-      { heading: "Quotes and payment", paragraphs: [payment] },
-    ],
-    faq: [
-      { q: "Will my salon's website be original, or a template?", a: "It's original. We design the layout around your business and your customers. We don't start from a bought theme." },
-      { q: "Who looks after the site once it's live?", a: "We do. We maintain your website after it launches, and we agree what that includes in writing." },
-      { q: "How does payment work?", a: payment },
-    ],
-    related: ["cafes", "architects", "webDesign"],
-  },
-  {
-    key: "architects",
-    dir: "web-design-for-architects",
-    group: "industry",
-    name: "Web design for architects",
-    concept: "northline",
-    title: "Web Design for Architects & Practices | Upscaled",
-    description:
-      "Web design for architecture practices. Project case studies, clear service pages and an enquiry form that helps clients describe their project.",
-    h1: "Web design for architecture practices",
-    lead:
-      "For an architecture practice, the website is a portfolio first and a contact point second. We design sites that make past projects easy to browse and help the right clients describe their project when they get in touch.",
-    sections: [
-      {
-        heading: "What a practice website needs",
-        items: [
-          { title: "Project case studies", body: "Each project explained, with images that do the work justice, so people can browse what you've done." },
-          { title: "Clear service pages", body: "What you do and who you do it for, in plain language." },
-          { title: "A structured enquiry form", body: "Questions that help a client describe their project, so enquiries arrive with detail." },
-          { title: "Quiet, confident design", body: "A layout that lets the work lead." },
-        ],
-      },
-      {
-        heading: "Our concept: Northline Architects",
-        paragraphs: [
-          "To show how we'd approach an architecture practice, we made a concept design for Northline Architects, a made-up practice. It's a concept, not a client project. The problem it solves: past projects are hard to browse, so enquiries arrive without much detail. The design has project case studies, service pages and a structured enquiry form, built to help the right clients describe their project when they get in touch.",
-        ],
-      },
-      { heading: "Quotes and payment", paragraphs: [payment] },
-    ],
-    faq: [
-      { q: "Will my practice's website be original, or a template?", a: "It's original. We design the layout around your business and your customers. We don't start from a bought theme." },
-      { q: "Who looks after the site once it's live?", a: "We do. We maintain your website after it launches, and we agree what that includes in writing." },
-      { q: "How does payment work?", a: payment },
-    ],
-    related: ["cafes", "salons", "webDesign"],
-  },
 ];
 
 export const contentByKey = Object.fromEntries(contentPages.map((p) => [p.key, p])) as Record<string, ContentPageData>;

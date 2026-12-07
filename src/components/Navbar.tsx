@@ -81,8 +81,15 @@ export default function Navbar() {
     >
       <div ref={progressRef} aria-hidden="true" style={{ transform: "scaleX(0)" }} className="absolute inset-x-0 bottom-[-1px] h-px origin-left bg-brass" />
       <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-3 px-4 sm:h-20 sm:px-8">
-        <a href="/#top" className="flex min-h-11 items-center text-xl font-semibold tracking-[-0.04em] text-ivory">
-          {brand.name}
+        <a href="/#top" aria-label="Upscaled, home" className="group flex min-h-11 items-center gap-2.5">
+          <span aria-hidden="true" className="grid h-11 w-11 place-items-center rounded-xl bg-brass text-ink transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:rotate-6 sm:h-12 sm:w-12">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M6 18 18 6M9 6h9v9" />
+            </svg>
+          </span>
+          <span className="text-[1.9rem] font-semibold leading-none tracking-[-0.05em] text-ivory sm:text-[2.4rem]">
+            <span className="text-brass">Up</span>scaled
+          </span>
         </a>
 
         <nav ref={navRef} aria-label="Main" className="relative hidden items-center gap-2 text-sm text-muted lg:flex">
@@ -137,7 +144,6 @@ export default function Navbar() {
       primary={navigation}
       groups={[
         { title: "Services", links: contentPages.filter((c) => c.group === "service").map((c) => ({ label: c.name, href: contentPath(c) })) },
-        { title: "Industries", links: contentPages.filter((c) => c.group === "industry").map((c) => ({ label: c.name, href: contentPath(c) })) },
       ]}
     />
     </React.Suspense>

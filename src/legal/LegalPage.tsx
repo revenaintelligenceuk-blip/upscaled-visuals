@@ -241,12 +241,6 @@ function Terms() {
         Every project is confirmed in a written quote and agreement, and that agreement, not this website, sets out what we'll
         deliver, the price and the payment terms.
       </p>
-      {siteConfig.showWork && (
-        <p>
-          The example projects marked "Concept" are designs we've created to show our approach. They are not sites for real
-          clients unless stated.
-        </p>
-      )}
 
       <h2>Enquiries, audits and projects</h2>
       <p>

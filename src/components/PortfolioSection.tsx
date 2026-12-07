@@ -30,7 +30,7 @@ export default function PortfolioSection({ asPage = false }: { asPage?: boolean 
 
         <div className="work-band rounded-3xl p-5 sm:p-10">
         <ul className="grid gap-x-8 gap-y-14 md:grid-cols-3">
-          {portfolio.map((p, i) => (
+          {(asPage ? portfolio : portfolio.slice(0, 3)).map((p, i) => (
             <Reveal as="li" key={p.id} delay={i * 100} className="relative isolate flex flex-col">
               <span aria-hidden="true" className="work-orb" />
               <div className="tilt rounded-xl" style={{ "--r": tilts[i % tilts.length] } as React.CSSProperties}>
@@ -41,9 +41,9 @@ export default function PortfolioSection({ asPage = false }: { asPage?: boolean 
               <dl className="mt-4 space-y-3 border-t border-ivory/15 pt-4 text-[15px] leading-relaxed">
                 {[
                   ["The problem", p.problem],
-                  ["What we built", p.built],
+                  [p.problem ? "What we built" : "About the site", p.built],
                   ["What it's designed to do", p.aim],
-                ].map(([term, detail]) => (
+                ].filter(([, detail]) => detail).map(([term, detail]) => (
                   <div key={term}>
                     <dt className="font-medium text-ivory">{term}</dt>
                     <dd className="text-muted">{detail}</dd>
@@ -57,7 +57,7 @@ export default function PortfolioSection({ asPage = false }: { asPage?: boolean 
               ))}
               {p.url && (
                 <a href={p.url} target="_blank" rel="noreferrer" className="mt-2 inline-flex min-h-11 w-fit items-center gap-2 text-sm text-brass underline underline-offset-4">
-                  View the {p.title} concept <ArrowUpRight size={16} aria-hidden="true" />
+                  {p.tag === "Concept" ? `View the ${p.title} concept` : `Visit ${p.title}`} <ArrowUpRight size={16} aria-hidden="true" />
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               )}

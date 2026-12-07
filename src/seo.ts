@@ -22,7 +22,7 @@ export const pages: Record<PageKey, Page> = {
     path: "/work/",
     name: "Work",
     title: "Our Work: Website Designs for Businesses | Upscaled",
-    description: "Concept website designs by Upscaled, a London web design studio. See how we would approach a café and bakery, a hair salon and an architecture firm.",
+    description: "Websites built by Upscaled, a London web design studio, for a football agency, a youth charity, a cosmetic clinic, a street food brand and more.",
   },
   // Service and industry pages, from src/content/pages.ts
   ...Object.fromEntries(
@@ -171,12 +171,12 @@ export function structuredData(key: PageKey, modified = "") {
     if (key === "work" && showWork) {
       graph.push({
         "@type": "ItemList",
-        "@id": url("/work/#concepts"),
-        name: "Concept website designs",
+        "@id": url("/work/#projects"),
+        name: "Our work",
         itemListElement: portfolio.map((p, i) => ({
           "@type": "ListItem",
           position: i + 1,
-          item: { "@type": "CreativeWork", name: p.title, description: `${p.industry} concept. ${p.problem} ${p.built}`, image: url(`/work/${p.image}`), creator: business },
+          item: { "@type": "CreativeWork", name: p.title, description: [`${p.industry} ${p.tag.toLowerCase()}.`, p.problem, p.built].filter(Boolean).join(" "), image: url(`/work/${p.image}`), creator: business },
         })),
       });
     }

@@ -21,15 +21,12 @@ export function llmsTxt(): string {
     "",
     "## Pages",
     `- [Home](${url("/")}): what we do, what you get, how the process works and common questions`,
-    ...(showWork ? [`- [Work](${url(pages.work.path)}): ${portfolio.length} concept website designs, clearly labelled as concepts, not client projects`] : []),
+    ...(showWork ? [`- [Work](${url(pages.work.path)}): ${portfolio.length} websites we have built`] : []),
     "",
     "## Services",
     ...contentPages.filter((c) => c.group === "service").map((c) => `- [${c.name}](${url(contentPath(c))}): ${c.description}`),
     `- [What you get](${url("/#more")}): ${features.items.filter((i) => !i.ai).map((i) => i.title.toLowerCase()).join(", ")}, plus optional AI services`,
     `- [How it works](${url("/#process")}): ${process.steps.map((s) => s.title.toLowerCase()).join(", then ")}`,
-    "",
-    "## Industries",
-    ...contentPages.filter((c) => c.group === "industry").map((c) => `- [${c.name}](${url(contentPath(c))}): ${c.description}`),
     "",
     "## Questions answered",
     ...faq.map((f) => `- [${f.q}](${url("/#faq")}): ${f.a}`),
@@ -87,9 +84,9 @@ export function llmsFullTxt(): string {
       out.push(
         `### ${p.title} (${p.industry}, ${p.tag})`,
         "",
-        `- The problem: ${p.problem}`,
+        ...(p.problem ? [`- The problem: ${p.problem}`] : []),
         `- What we built: ${p.built}`,
-        `- What it's designed to do: ${p.aim}`,
+        ...(p.aim ? [`- What it's designed to do: ${p.aim}`] : []),
         "",
       );
     }

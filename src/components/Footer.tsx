@@ -16,7 +16,7 @@ export default function Footer() {
     <DotSection as="footer" tone="dark" className="pt-20 sm:pt-28">
       <Backdrop tone="footer" />
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-3">
           <FooterCol title="Navigate">
             {navigation.map((n) => (
               <li key={n.href}><a href={n.href} className={link}>{n.label}</a></li>
@@ -24,11 +24,6 @@ export default function Footer() {
           </FooterCol>
           <FooterCol title="Services">
             {contentPages.filter((c) => c.group === "service").map((c) => (
-              <li key={c.key}><a href={contentPath(c)} className={link}>{c.name}</a></li>
-            ))}
-          </FooterCol>
-          <FooterCol title="Industries">
-            {contentPages.filter((c) => c.group === "industry").map((c) => (
               <li key={c.key}><a href={contentPath(c)} className={link}>{c.name}</a></li>
             ))}
           </FooterCol>
